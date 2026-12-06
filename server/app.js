@@ -53,6 +53,17 @@ function createApp(cfg, { log = console } = {}) {
   app.set('trust proxy', cfg.trustProxy);
   app.use(compression());
 
+  // Once the custom domain works, send people who land on the hosting provider's own address
+  // (*.onrender.com) to the real domain. Off by default so the site is never unreachable while DNS is being set up.
+  if (cfg.redirectToSiteUrl && cfg.siteUrl) {
+    const siteHost = new URL(cfg.siteUrl).hostname;
+    app.use((req, res, next) => {
+      const host = String(req.hostname || '').toLowerCase();
+      if (req.path === '/healthz' || host === siteHost || !host.endsWith('.onrender.com')) return next();
+      res.redirect(301, cfg.siteUrl + req.originalUrl);
+    });
+  }
+
   // Security headers on every response.
   app.use((req, res, next) => {
     res.set({

@@ -28,6 +28,8 @@ function load(env = process.env) {
     seedDemo: env.SEED_DEMO_CONTENT !== 'false',
     // true on a free host without a permanent disk: the database is wiped whenever the server sleeps or redeploys.
     ephemeralStorage: env.EPHEMERAL_STORAGE === 'true',
+    // true once the custom domain works: visitors arriving on the host's own *.onrender.com address are sent to SITE_URL.
+    redirectToSiteUrl: env.REDIRECT_TO_SITE_URL === 'true',
     notify: {
       webhook: /^https:\/\//.test(env.NOTIFY_WEBHOOK_URL || '') ? env.NOTIFY_WEBHOOK_URL : '',
       resendKey: env.RESEND_API_KEY || '',

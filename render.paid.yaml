@@ -29,6 +29,8 @@ services:
         value: /data
       - key: SITE_URL
         value: https://octal.marketing
+      - key: REDIRECT_TO_SITE_URL
+        value: "false"
       - key: CONTACT_EMAIL
         value: hello@octal.marketing
       - key: NOTIFY_EMAIL_FROM

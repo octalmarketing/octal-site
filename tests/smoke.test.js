@@ -304,3 +304,19 @@ test('admin is switched off when no strong password is configured', async () => 
     assert.equal(r.status, 503);
   } finally { s.close(); off.close(); fs.rmSync(d, { recursive: true, force: true }); }
 });
+
+test('host redirect: *.onrender.com goes to the real domain, other hosts and /healthz do not', async () => {
+  const d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'octal-redir-'));
+  const c2 = createApp(load({ NODE_ENV: 'test', DATA_DIR: d2, SITE_URL: 'https://example.test', REDIRECT_TO_SITE_URL: 'true', TRUST_PROXY: '1' }), { log: quiet });
+  const s2 = await new Promise((r) => { const x = c2.app.listen(0, '127.0.0.1', () => r(x)); });
+  try {
+    const url = `http://127.0.0.1:${s2.address().port}`;
+    const hit = (p, host) => fetch(url + p, { redirect: 'manual', headers: { 'X-Forwarded-Host': host } });
+    const a = await hit('/en/?x=1', 'my-site.onrender.com');
+    assert.equal(a.status, 301);
+    assert.equal(a.headers.get('location'), 'https://example.test/en/?x=1');
+    assert.equal((await hit('/healthz', 'my-site.onrender.com')).status, 200);
+    assert.equal((await hit('/en/', 'example.test')).status, 200);
+    assert.equal((await hit('/en/', 'www.example.test')).status, 200);
+  } finally { s2.close(); c2.close(); fs.rmSync(d2, { recursive: true, force: true }); }
+});
