@@ -29,9 +29,9 @@ services:
         value: "true"
       - key: SITE_URL
         value: https://octal.marketing
-      # Flip to "true" once octal.marketing loads, so the *.onrender.com address redirects to it.
+      # octal.marketing works, so the *.onrender.com address now redirects to it.
       - key: REDIRECT_TO_SITE_URL
-        value: "false"
+        value: "true"
       - key: CONTACT_EMAIL
         value: hello@octal.marketing
       - key: NOTIFY_EMAIL_FROM

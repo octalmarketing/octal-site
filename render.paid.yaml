@@ -30,7 +30,7 @@ services:
       - key: SITE_URL
         value: https://octal.marketing
       - key: REDIRECT_TO_SITE_URL
-        value: "false"
+        value: "true"
       - key: CONTACT_EMAIL
         value: hello@octal.marketing
       - key: NOTIFY_EMAIL_FROM
