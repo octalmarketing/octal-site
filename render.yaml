@@ -1,5 +1,5 @@
 # Render Blueprint: creates the whole site in one go (server + permanent storage + domain).
-# Secrets (ADMIN_PASSWORD, RESEND_API_KEY, NOTIFY_EMAIL_TO) live in the Render environment group "octal-secrets", never in this file.
+# Secrets (ADMIN_PASSWORD, RESEND_API_KEY, NOTIFY_EMAIL_TO) are never stored in this file: "sync: false" makes Render ask the owner for them in its dashboard.
 services:
   - type: web
     name: octal-marketing
@@ -16,7 +16,12 @@ services:
       - octal.marketing
       - www.octal.marketing
     envVars:
-      - fromGroup: octal-secrets
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: NOTIFY_EMAIL_TO
+        sync: false
       - key: NODE_ENV
         value: production
       - key: DATA_DIR

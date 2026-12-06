@@ -61,8 +61,8 @@ Before launch, run `npm run check-env` (or `docker compose run --rm app node scr
 `render.yaml` in this folder describes the whole setup: a Frankfurt web service (Starter plan), a 1 GB permanent disk at `/data` for the database, a health check, and both domains (`octal.marketing`, `www.octal.marketing`).
 
 1. Push this folder to a private GitHub repo.
-2. In Render: **New → Environment Group**, name it `octal-secrets`, add `ADMIN_PASSWORD` (12+ characters), `RESEND_API_KEY` and `NOTIFY_EMAIL_TO`.
-3. In Render: **New → Blueprint**, pick the repo, **Apply**.
+2. In Render: **New → Blueprint**, pick the repo, **Apply**.
+3. In Render → the service → **Environment**, fill in the 3 values Render asks for: `ADMIN_PASSWORD` (12+ characters), `RESEND_API_KEY` and `NOTIFY_EMAIL_TO`.
 4. In Namecheap → Advanced DNS: delete the parking records, add `A @ 216.24.57.1` and `CNAME www octal-marketing.onrender.com.` (TTL 1 min), then click **Verify** next to each domain in Render → Settings → Custom Domains.
 5. After your first admin login, open `/api/admin/whoami` while logged in. If `ip` shows your real public IP, `TRUST_PROXY` is right. If it shows a Render address, change `TRUST_PROXY` in Render's Environment tab (try `1` or `3`).
 
