@@ -1,0 +1,38 @@
+# Render Blueprint (PAID plan, ~$7.25/month): same site, always awake, with a permanent 1 GB disk for the database.
+# To use it: copy this file over render.yaml (or change the plan and add the disk in the Render dashboard), then push.
+# Secrets (ADMIN_PASSWORD, RESEND_API_KEY, NOTIFY_EMAIL_TO) are never stored in this file: "sync: false" makes Render ask the owner for them in its dashboard.
+services:
+  - type: web
+    name: octal-marketing
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: octal-data
+      mountPath: /data
+      sizeGB: 1
+    domains:
+      - octal.marketing
+      - www.octal.marketing
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: NOTIFY_EMAIL_TO
+        sync: false
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: SITE_URL
+        value: https://octal.marketing
+      - key: CONTACT_EMAIL
+        value: hello@octal.marketing
+      - key: NOTIFY_EMAIL_FROM
+        value: Octal Website <onboarding@resend.dev>
+      # Render puts 2 proxies in front of the app. Verify at /api/admin/whoami after the first login (see README).
+      - key: TRUST_PROXY
+        value: "2"

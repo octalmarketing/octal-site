@@ -1,17 +1,16 @@
-# Render Blueprint: creates the whole site in one go (server + permanent storage + domain).
+# Render Blueprint (FREE plan): creates the whole site in one go, at no cost.
+# Free hosting limits: the server sleeps after 15 min without visitors (about 1 min to wake) and its disk is temporary,
+# so the database is wiped whenever it sleeps or redeploys. Lead alert emails are the real record while on Free.
+# To upgrade later, see render.paid.yaml (Starter plan + permanent 1 GB disk). No code change is needed.
 # Secrets (ADMIN_PASSWORD, RESEND_API_KEY, NOTIFY_EMAIL_TO) are never stored in this file: "sync: false" makes Render ask the owner for them in its dashboard.
 services:
   - type: web
     name: octal-marketing
     runtime: docker
-    plan: starter
+    plan: free
     region: frankfurt
     healthCheckPath: /healthz
     autoDeploy: true
-    disk:
-      name: octal-data
-      mountPath: /data
-      sizeGB: 1
     domains:
       - octal.marketing
       - www.octal.marketing
@@ -26,6 +25,8 @@ services:
         value: production
       - key: DATA_DIR
         value: /data
+      - key: EPHEMERAL_STORAGE
+        value: "true"
       - key: SITE_URL
         value: https://octal.marketing
       - key: CONTACT_EMAIL

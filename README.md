@@ -58,7 +58,23 @@ Before launch, run `npm run check-env` (or `docker compose run --rm app node scr
 
 ### 2A-bis. Easiest for non-technical owners: Render (what this project is deployed on)
 
-`render.yaml` in this folder describes the whole setup: a Frankfurt web service (Starter plan), a 1 GB permanent disk at `/data` for the database, a health check, and both domains (`octal.marketing`, `www.octal.marketing`).
+**Start Free, upgrade later.** `render.yaml` is the FREE setup (no cost). `render.paid.yaml` is the paid setup (about $7.25/month). Upgrading needs no code change.
+
+| | Free | Paid (Starter + 1 GB disk) |
+|---|---|---|
+| Cost | $0 | about $7.25 / month |
+| Asleep after 15 min without visitors | Yes, about 1 min to wake | No, always awake |
+| Database survives sleep / redeploy | **No** (wiped) | Yes (permanent disk) |
+| Custom domain + HTTPS | Yes | Yes |
+
+While on Free, the **lead alert email is the real record of every lead**. The admin shows a yellow warning about this.
+
+**When to upgrade:** you start sending real visitors (ads, outreach, social posts) and people see the slow first load; your first real lead arrives; you write articles you want to keep; Google Search Console reports crawl or robots.txt problems; or Render warns about free hours (750 per month, shared by all free services) or bandwidth.
+
+**How to upgrade:** download Leads → Export CSV first, then in Render change the plan to Starter and add a 1 GB disk mounted at `/data` (or copy `render.paid.yaml` over `render.yaml` and push). Remove the `EPHEMERAL_STORAGE` variable.
+
+
+The blueprint describes the whole setup: a Frankfurt web service, a health check, and both domains (`octal.marketing`, `www.octal.marketing`). The paid version adds a 1 GB permanent disk at `/data` for the database.
 
 1. Push this folder to a private GitHub repo.
 2. In Render: **New → Blueprint**, pick the repo, **Apply**.

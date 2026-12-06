@@ -17,7 +17,7 @@
   };
 
   const $app = document.getElementById('app');
-  const state = { enabled: true, authed: false, stats: null, leads: { rows: [], total: 0, q: '', status: '' }, articles: { rows: [], q: '', lang: '', status: '' } };
+  const state = { enabled: true, authed: false, ephemeral: false, stats: null, leads: { rows: [], total: 0, q: '', status: '' }, articles: { rows: [], q: '', lang: '', status: '' } };
   let dirty = false, lastHash = location.hash, ignoreHash = false;
 
   /* ---------- tiny helpers ---------- */
@@ -92,7 +92,9 @@
           h('a', { href: '/en/', target: '_blank', rel: 'noopener' }, 'View site ↗'),
           h('button', { type: 'button', onclick: async () => { try { await api('POST', '/logout', {}); } catch { /* ignore */ } state.authed = false; renderLogin(); } }, 'Sign out')),
       ),
-      h('main', { class: 'main', id: 'main' }, ...content)));
+      h('main', { class: 'main', id: 'main' },
+        state.ephemeral ? h('p', { class: 'notice notice--warn', style: 'margin-block-end:16px' }, 'Free hosting: this data is temporary and is erased whenever the server sleeps or redeploys. Your lead alert emails are the real record. Export the CSV regularly, and upgrade to a paid plan with a permanent disk to keep data.') : null,
+        ...content)));
   }
 
   async function refreshStats() { try { state.stats = await api('GET', '/stats'); } catch (e) { if (e.status === 401) throw e; } }
@@ -382,7 +384,7 @@
   (async () => {
     try {
       const st = await fetch('/api/admin/status', { credentials: 'same-origin' }).then((r) => r.json());
-      state.enabled = !!st.enabled; state.authed = !!st.authenticated;
+      state.enabled = !!st.enabled; state.authed = !!st.authenticated; state.ephemeral = !!st.ephemeral;
     } catch { $app.replaceChildren(h('p', { class: 'boot' }, 'Cannot reach the server.')); return; }
     if (state.authed) start(); else renderLogin();
   })();

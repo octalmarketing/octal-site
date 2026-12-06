@@ -124,7 +124,7 @@ module.exports = function mountApi(app, { cfg, db, secret, ipSalt, log, isAdminR
     next();
   };
 
-  app.get('/api/admin/status', (req, res) => res.json({ enabled: !!key, authenticated: isAdminReq(req) }));
+  app.get('/api/admin/status', (req, res) => res.json({ enabled: !!key, authenticated: isAdminReq(req), ephemeral: !!cfg.ephemeralStorage }));
 
   app.post('/api/admin/login', csrf, adminJson, (req, res) => {
     if (!key) return res.status(503).json({ error: 'admin_disabled' });

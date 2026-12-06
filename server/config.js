@@ -26,6 +26,8 @@ function load(env = process.env) {
     adminPassword: env.ADMIN_PASSWORD || '',
     trustProxy: env.TRUST_PROXY === undefined ? 1 : (/^\d+$/.test(env.TRUST_PROXY) ? Number(env.TRUST_PROXY) : env.TRUST_PROXY),
     seedDemo: env.SEED_DEMO_CONTENT !== 'false',
+    // true on a free host without a permanent disk: the database is wiped whenever the server sleeps or redeploys.
+    ephemeralStorage: env.EPHEMERAL_STORAGE === 'true',
     notify: {
       webhook: /^https:\/\//.test(env.NOTIFY_WEBHOOK_URL || '') ? env.NOTIFY_WEBHOOK_URL : '',
       resendKey: env.RESEND_API_KEY || '',
@@ -47,6 +49,7 @@ function diagnose(cfg) {
   if (!cfg.adminPassword) out.push({ level: 'warn', text: 'ADMIN_PASSWORD is not set: the admin dashboard is DISABLED until you set it.' });
   else if (cfg.adminPassword.length < 12) out.push({ level: 'warn', text: 'ADMIN_PASSWORD is shorter than 12 characters: the admin dashboard is DISABLED until you set a longer one.' });
   if (!cfg.notify.webhook && !(cfg.notify.resendKey && cfg.notify.emailTo && cfg.notify.emailFrom)) out.push({ level: 'warn', text: 'No lead notifications configured (NOTIFY_WEBHOOK_URL or RESEND_API_KEY + NOTIFY_EMAIL_TO + NOTIFY_EMAIL_FROM). Leads are still saved and visible in /admin.' });
+  if (cfg.ephemeralStorage) out.push({ level: 'warn', text: 'EPHEMERAL_STORAGE=true: the database lives on a temporary disk and is wiped when the server sleeps or redeploys. Rely on lead alerts (email/webhook) and export the CSV often.' });
   return out;
 }
 
