@@ -1,0 +1,32 @@
+# Render Blueprint: creates the whole site in one go (server + permanent storage + domain).
+# Secrets (ADMIN_PASSWORD, RESEND_API_KEY, NOTIFY_EMAIL_TO) live in the Render environment group "octal-secrets", never in this file.
+services:
+  - type: web
+    name: octal-marketing
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: octal-data
+      mountPath: /data
+      sizeGB: 1
+    domains:
+      - octal.marketing
+      - www.octal.marketing
+    envVars:
+      - fromGroup: octal-secrets
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: SITE_URL
+        value: https://octal.marketing
+      - key: CONTACT_EMAIL
+        value: hello@octal.marketing
+      - key: NOTIFY_EMAIL_FROM
+        value: Octal Website <onboarding@resend.dev>
+      # Render puts 2 proxies in front of the app. Verify at /api/admin/whoami after the first login (see README).
+      - key: TRUST_PROXY
+        value: "2"

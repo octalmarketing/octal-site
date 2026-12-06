@@ -1,0 +1,5 @@
+Self-hosted fonts (all licensed under the SIL Open Font License 1.1, https://openfontlicense.org):
+- Barlow Condensed (c) The Barlow Project Authors
+- Inter Tight (c) The Inter Project Authors
+- Cairo (c) The Cairo Project Authors
+Files come from the Fontsource npm packages.
